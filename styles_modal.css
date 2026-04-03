@@ -1,0 +1,294 @@
+/* Modal Overlay - Fixed positioning with blur */
+.modal {
+    display: none !important;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Show modal - centered with flexbox */
+.modal.show {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Simple Modal Overrides */
+.modal-content-simple {
+    background: white;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-content-simple.pricing {
+    max-width: 700px;
+}
+
+.modal-content-pricing-wide {
+    background: white;
+    border-radius: 20px;
+    max-width: 1100px;
+    width: 95%;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close-simple {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #9CA3AF;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.modal-close-simple:hover {
+    background: #F3F4F6;
+    color: #1F2937;
+}
+
+.modal-title-simple {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 2rem;
+}
+
+.modal-subtitle-simple {
+    font-size: 1rem;
+    color: #6B7280;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Modal List Items */
+.modal-list-simple {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.modal-item-simple {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.modal-icon-simple {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #F3F4F6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7C3AED;
+}
+
+.modal-text-simple h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 0.5rem;
+}
+
+.modal-text-simple p {
+    font-size: 0.95rem;
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+/* Pricing Modal - Single Card */
+.pricing-box-single {
+    background: linear-gradient(135deg, #F5F3FF 0%, #FAF5FF 100%);
+    border-radius: 24px;
+    padding: 2.5rem 2.5rem 2rem;
+    position: relative;
+    border: 1px solid #E9D5FF;
+}
+
+.pricing-badge-corner {
+    position: absolute;
+    top: -14px;
+    right: 28px;
+    background: #8B5CF6;
+    color: white;
+    padding: 0.45rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.pricing-header-center {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.pricing-label-purple {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #8B5CF6;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+}
+
+.pricing-price-large {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.price-amount-large {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #1F2937;
+    line-height: 1;
+}
+
+.price-period-small {
+    font-size: 1.25rem;
+    color: #9CA3AF;
+    font-weight: 500;
+}
+
+.pricing-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+.pricing-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #6B7280;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.pricing-feature-item svg {
+    flex-shrink: 0;
+}
+
+.pricing-cta-purple {
+    width: 100%;
+    padding: 1.15rem 2rem;
+    background: #8B5CF6;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.pricing-cta-purple:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5);
+    background: #7C3AED;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-content-simple {
+        padding: 2rem 1.5rem;
+        max-width: 95%;
+    }
+
+    .modal-title-simple {
+        font-size: 1.5rem;
+    }
+
+    .modal-item-simple {
+        gap: 1rem;
+    }
+
+    .modal-icon-simple {
+        width: 40px;
+        height: 40px;
+    }
+
+    .price-amount {
+        font-size: 2.5rem;
+    }
+}
+
+
+/* Pricing Modal Icon and Title */
+.modal-icon-center-purple {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #E9D5FF 0%, #DDD6FE 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7C3AED;
+    margin: 0 auto 1.5rem;
+}
+
+.modal-title-center {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1F2937;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+
+.modal-subtitle-center {
+    font-size: 1rem;
+    color: #9CA3AF;
+    text-align: center;
+    margin-bottom: 2.5rem;
+}

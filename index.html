@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Optimize Your Resume for ATS Success</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" fill="white"/>
+                        <path d="M8 12L11 15L16 9" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Resume<span class="logo-ai">AI</span></span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link" id="howItWorksBtn">How it works</a>
+            <a href="#" class="nav-link" id="pricingBtn">Pricing</a>
+            <button class="btn-get-started" onclick="document.getElementById('uploadArea').scrollIntoView({ behavior: 'smooth' })">Get Started</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="hero-section">
+            <h1 class="hero-title">
+                Optimize Your Resume for<br>
+                <span class="hero-title-highlight">ATS Success</span>
+            </h1>
+            <p class="hero-subtitle">
+                Upload your resume and get instant AI-powered feedback on your ATS<br>
+                score, missing skills, and job matching.
+            </p>
+        </div>
+
+        <div class="upload-card" id="uploadCard">
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                <div class="upload-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 15V3M12 3L8 7M12 3L16 7" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19V17" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="upload-text">Upload your resume</p>
+                <p class="upload-subtext" id="uploadSubtext">Drag and drop your PDF here</p>
+            </div>
+
+            <div class="job-description-section">
+                <div class="section-header">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="#7C3AED" stroke-width="2"/>
+                        <path d="M8 3V21M16 3V21M3 8H21M3 16H21" stroke="#7C3AED" stroke-width="2"/>
+                    </svg>
+                    <span class="section-title">Target Job Description (Optional)</span>
+                </div>
+                <textarea 
+                    id="jobDescription"
+                    class="job-description-input" 
+                    placeholder="Paste the job description here to see how well you match..."
+                    rows="6"
+                ></textarea>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-analyze" id="analyzeBtn">
+                    <span id="btnText">Analyze Resume</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="btn-sample" id="sampleBtn">Try with sample data</button>
+            </div>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <div class="results-title-section">
+                    <h2>Analysis Report</h2>
+                    <p class="results-subtitle">Based on your uploaded resume and job description.</p>
+                </div>
+                <div class="results-actions">
+                    <button class="btn-download">Download Report</button>
+                    <button class="btn-new-analysis" id="newAnalysisBtn">✕ Upload New</button>
+                </div>
+            </div>
+
+            <div class="results-layout">
+                <div class="results-left">
+                    <div class="score-card">
+                        <h3 class="card-title">ATS SCORE</h3>
+                        <div class="score-circle">
+                            <svg width="200" height="200">
+                                <circle cx="100" cy="100" r="85" fill="none" stroke="#E5E7EB" stroke-width="20"/>
+                                <circle id="scoreCircle" cx="100" cy="100" r="85" fill="none" stroke="#7C3AED" stroke-width="20" 
+                                        stroke-dasharray="534" stroke-dashoffset="534" transform="rotate(-90 100 100)" stroke-linecap="round"/>
+                            </svg>
+                            <div class="score-text">
+                                <span class="score-number" id="scoreNumber">0</span>
+                                <span class="score-max">OUT OF 100</span>
+                            </div>
+                        </div>
+                        <p class="score-message" id="scoreMessage">Good start, but there's room for improvement.</p>
+                    </div>
+
+                    <div class="job-match-card">
+                        <h3 class="card-title">JOB MATCH</h3>
+                        <div class="job-match-score">
+                            <span id="jobMatchPercent">75%</span>
+                        </div>
+                        <div class="job-match-bar">
+                            <div class="job-match-fill" id="jobMatchFill"></div>
+                        </div>
+                        <p class="job-match-description" id="jobMatchDescription">
+                            "The candidate is a strong entry-level applicant for cybersecurity roles, showing a clear trajectory from academic studies to specialized security internships and certifications."
+                        </p>
+                        <div class="job-roles" id="jobRoles">
+                            <span class="job-role-tag">Junior Cybersecurity Analyst</span>
+                            <span class="job-role-tag">Penetration Tester Trainee</span>
+                            <span class="job-role-tag">Security Researcher</span>
+                            <span class="job-role-tag">Associate Security Engineer</span>
+                            <span class="job-role-tag">Python Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-right">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3>Extracted Profile</h3>
+                        </div>
+                        <div class="profile-content">
+                            <div class="profile-section">
+                                <div class="profile-item">
+                                    <span class="profile-label">Name</span>
+                                    <span class="profile-value" id="profileName">-</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Email</span>
+                                    <span class="profile-value" id="profileEmail">-</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Phone</span>
+                                    <span class="profile-value" id="profilePhone">-</span>
+                                </div>
+                            </div>
+                            <div class="profile-section">
+                                <div class="profile-education">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C3AED">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <span class="education-label">Education</span>
+                                </div>
+                                <div class="education-content" id="educationContent">
+                                    <p>Bachelor's Degree in Computer Science and Engineering</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-detected-card">
+                        <div class="skills-header">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3>Skills Detected</h3>
+                        </div>
+                        <div class="skills-tags" id="skillsTags"></div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <div class="strengths-card">
+                            <div class="feedback-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                    <path d="M9 12l2 2 4-4" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h3>Strengths</h3>
+                            </div>
+                            <ul class="feedback-list" id="strengthsList">
+                                <li>Strong academic record (8.31 CGPA).</li>
+                                <li>Clear focus on Cybersecurity with relevant certifications from Cisco and NPTEL.</li>
+                            </ul>
+                        </div>
+
+                        <div class="improvements-card">
+                            <div class="feedback-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="#F59E0B" stroke-width="2"/>
+                                    <path d="M12 8v4m0 4h.01" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <h3>Areas to Improve</h3>
+                            </div>
+                            <ul class="feedback-list" id="improvementsList">
+                                <li>Experience dates are listed in the future (2025), which may confuse ATS or recruiters.</li>
+                                <li>Missing networking fundamentals and Linux command-line skills.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optimization-roadmap">
+                <div class="roadmap-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white">
+                        <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Optimization Roadmap</h3>
+                </div>
+                <div class="roadmap-content">
+                    <div class="roadmap-column">
+                        <h4>MISSING SKILLS</h4>
+                        <div class="roadmap-tags" id="missingSkillsTags"></div>
+                    </div>
+                    <div class="roadmap-column">
+                        <h4>KEYWORD SUGGESTIONS</h4>
+                        <div class="roadmap-tags recommendations" id="keywordSuggestionsTags"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">
+            <div class="footer-logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" fill="white"/>
+                    <path d="M8 12L11 15L16 9" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="footer-text">ResumeAnalyzer</span>
+        </div>
+        <p class="footer-credit">Powered by Gemini AI. Built for the modern job seeker.</p>
+    </footer>
+
+    <!-- How It Works Modal -->
+    <div id="howItWorksModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>How It Works</h2>
+                <button class="modal-close" onclick="closeModal('howItWorksModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle">Get your resume analyzed in 3 simple steps</p>
+                
+                <div class="modal-steps">
+                    <div class="modal-step">
+                        <div class="modal-step-number">1</div>
+                        <div class="modal-step-content">
+                            <div class="modal-step-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 15V3M12 3L8 7M12 3L16 7" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19V17" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Upload Your Resume</h3>
+                            <p>Simply drag and drop your PDF resume or click to browse. We support all standard resume formats and ensure your data is secure.</p>
+                        </div>
+                    </div>
+
+                    <div class="modal-step">
+                        <div class="modal-step-number">2</div>
+                        <div class="modal-step-content">
+                            <div class="modal-step-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 5.89543 18.1046 5 17 5H15" stroke="#7C3AED" stroke-width="2"/>
+                                    <rect x="9" y="3" width="6" height="4" rx="1" stroke="#7C3AED" stroke-width="2"/>
+                                    <path d="M9 12H15M9 16H15" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Add Job Description (Optional)</h3>
+                            <p>Paste the job description you're targeting for personalized skill gap analysis and keyword matching.</p>
+                        </div>
+                    </div>
+
+                    <div class="modal-step">
+                        <div class="modal-step-number">3</div>
+                        <div class="modal-step-content">
+                            <div class="modal-step-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 11L12 14L22 4" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Get Instant Results</h3>
+                            <p>Receive your ATS score, skill analysis, missing keywords, job role matches, and actionable recommendations instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-features">
+                    <h3>What You'll Get</h3>
+                    <div class="modal-features-grid">
+                        <div class="modal-feature">
+                            <span class="modal-feature-icon">🎯</span>
+                            <h4>ATS Score</h4>
+                            <p>Score out of 100 based on ATS compatibility</p>
+                        </div>
+                        <div class="modal-feature">
+                            <span class="modal-feature-icon">�</span>
+                            <h4>Skill Detection</h4>
+                            <p>AI-powered extraction of technical skills</p>
+                        </div>
+                        <div class="modal-feature">
+                            <span class="modal-feature-icon">📊</span>
+                            <h4>Gap Analysis</h4>
+                            <p>Identify missing skills vs requirements</p>
+                        </div>
+                        <div class="modal-feature">
+                            <span class="modal-feature-icon">🚀</span>
+                            <h4>Job Matching</h4>
+                            <p>Best job roles for your skill set</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Modal -->
+    <div id="pricingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pricing Plans</h2>
+                <button class="modal-close" onclick="closeModal('pricingModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle">Choose the plan that works best for you</p>
+                
+                <div class="modal-pricing-grid">
+                    <div class="modal-pricing-card">
+                        <div class="modal-pricing-badge">Free</div>
+                        <h3>Basic</h3>
+                        <div class="modal-pricing-amount">
+                            <span class="modal-currency">$</span>
+                            <span class="modal-price">0</span>
+                            <span class="modal-period">/month</span>
+                        </div>
+                        <ul class="modal-pricing-features">
+                            <li><span class="check">✓</span> 3 resume analyses per month</li>
+                            <li><span class="check">✓</span> Basic ATS score</li>
+                            <li><span class="check">✓</span> Skill detection</li>
+                            <li><span class="check">✓</span> Job role matching</li>
+                            <li><span class="cross">✗</span> Priority support</li>
+                            <li><span class="cross">✗</span> Advanced analytics</li>
+                        </ul>
+                        <button class="modal-pricing-btn">Get Started Free</button>
+                    </div>
+
+                    <div class="modal-pricing-card featured">
+                        <div class="modal-pricing-badge popular">Most Popular</div>
+                        <h3>Pro</h3>
+                        <div class="modal-pricing-amount">
+                            <span class="modal-currency">$</span>
+                            <span class="modal-price">9</span>
+                            <span class="modal-period">/month</span>
+                        </div>
+                        <ul class="modal-pricing-features">
+                            <li><span class="check">✓</span> Unlimited analyses</li>
+                            <li><span class="check">✓</span> Advanced ATS score</li>
+                            <li><span class="check">✓</span> Detailed skill gap analysis</li>
+                            <li><span class="check">✓</span> Job role matching</li>
+                            <li><span class="check">✓</span> Priority support</li>
+                            <li><span class="check">✓</span> Resume optimization tips</li>
+                        </ul>
+                        <button class="modal-pricing-btn primary">Upgrade to Pro</button>
+                    </div>
+
+                    <div class="modal-pricing-card">
+                        <div class="modal-pricing-badge">Enterprise</div>
+                        <h3>Business</h3>
+                        <div class="modal-pricing-amount">
+                            <span class="modal-currency">$</span>
+                            <span class="modal-price">49</span>
+                            <span class="modal-period">/month</span>
+                        </div>
+                        <ul class="modal-pricing-features">
+                            <li><span class="check">✓</span> Everything in Pro</li>
+                            <li><span class="check">✓</span> Team collaboration</li>
+                            <li><span class="check">✓</span> Custom branding</li>
+                            <li><span class="check">✓</span> API access</li>
+                            <li><span class="check">✓</span> Dedicated support</li>
+                            <li><span class="check">✓</span> Custom integrations</li>
+                        </ul>
+                        <button class="modal-pricing-btn">Contact Sales</button>
+                    </div>
+                </div>
+
+                <div class="modal-faq">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="modal-faq-item">
+                        <h4>💳 Is my data secure?</h4>
+                        <p>Yes! We use industry-standard encryption and never store your resume permanently.</p>
+                    </div>
+                    <div class="modal-faq-item">
+                        <h4>🔄 Can I cancel anytime?</h4>
+                        <p>Absolutely. No long-term contracts. Cancel your subscription anytime with one click.</p>
+                    </div>
+                    <div class="modal-faq-item">
+                        <h4>📄 What file formats are supported?</h4>
+                        <p>We currently support PDF format. More formats coming soon!</p>
+                    </div>
+                    <div class="modal-faq-item">
+                        <h4>💰 Do you offer refunds?</h4>
+                        <p>Yes, we offer a 30-day money-back guarantee if you're not satisfied.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
